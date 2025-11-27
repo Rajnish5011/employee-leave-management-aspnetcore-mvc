@@ -1,0 +1,33 @@
+﻿@model IEnumerable<EmpLeaveManagement.Models.Leave>
+@{
+    ViewData["Title"] = "Approval Dashboard";
+    var filter = ViewBag.Filter as string;
+}
+<h2>Manager Dashboard</h2>
+<div class="mb-3">
+    <a class="btn btn-outline-primary" asp-action="Dashboard" asp-route-filter="Pending">Pending</a>
+    <a class="btn btn-outline-success" asp-action="Dashboard" asp-route-filter="Approved">Approved</a>
+    <a class="btn btn-outline-danger" asp-action="Dashboard" asp-route-filter="Rejected">Rejected</a>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var l in Model)
+        {
+            <tr>
+                <td>@l.Employee?.FullName</td>
+                <td>@l.LeaveType?.Name</td>
+                <td>@l.StartDate.ToShortDateString()</td>
+                <td>@l.EndDate.ToShortDateString()</td>
+                <td>@l.TotalDays</td>
+                <td>@l.Status</td>
+                <td>
+                    <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@l.Id">View</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

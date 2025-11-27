@@ -1,0 +1,28 @@
+﻿@model EmpLeaveManagement.Models.Leave
+@{
+    ViewData["Title"] = "Create Leave";
+}
+<h2>Create Leave</h2>
+<form asp-action="Create" method="post" class="w-50">
+    <div class="mb-3">
+        <label>Leave Type</label>
+        <select asp-for="LeaveTypeId" class="form-control"
+                asp-items="@(new Microsoft.AspNetCore.Mvc.Rendering.SelectList(ViewBag.LeaveTypes, "Id", "Name"))">
+        </select>
+
+    </div>
+    <div class="mb-3">
+        <label>Start Date</label>
+        <input asp-for="StartDate" class="form-control" type="date" />
+    </div>
+    <div class="mb-3">
+        <label>End Date</label>
+        <input asp-for="EndDate" class="form-control" type="date" />
+    </div>
+    <div class="mb-3">
+        <label>Comments</label>
+        <textarea asp-for="Comments" class="form-control"></textarea>
+    </div>
+    <button class="btn btn-primary">Submit</button>
+    <a asp-action="Leaves" class="btn btn-secondary">Back</a>
+</form>
